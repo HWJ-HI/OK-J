@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - OK-J</title>
+    <link rel="icon" href="/logo/pigu.gif" type="image/gif">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand brand-block">
+            <img src="/logo/pigu.gif" alt="OK-J" class="brand-logo">
+            <span class="brand-name">OK-J</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/home" class="nav-item active">首页</a>
+            <a href="/overview" class="nav-item">进度全览</a>
+            <a href="/account" class="nav-item">账号管理</a>
+            <a href="#" id="drainageCloudNav" class="nav-item nav-external" style="display:none" target="_blank" rel="noopener noreferrer">排水云</a>
+            <a href="/admin" class="nav-item nav-admin" id="adminNav" style="display:none">管理后台</a>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <h1 class="page-title">首页</h1>
+            <div class="user-area">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-text">退出</button>
+            </div>
+        </header>
+
+        <div id="toastContainer" class="toast-container"></div>
+
+        <main class="page-content home-grid">
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>未完成工作</h2>
+                    <span id="pendingCount" class="badge">0</span>
+                </div>
+                <div id="pendingList"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>今日完成</h2>
+                    <span id="completedCount" class="badge green">0</span>
+                </div>
+                <div id="completedList"></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script>initHomePage();</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - OK-J</title>
+    <link rel="icon" href="/logo/pigu.gif" type="image/gif">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="login-page">
+<div class="login-card">
+    <div class="brand-block login-brand">
+        <img src="/logo/pigu.gif" alt="OK-J" class="brand-logo">
+        <span class="brand-name">OK-J</span>
+    </div>
+    <form id="loginForm">
+        <label>用户名<input type="text" id="username" required autocomplete="username"></label>
+        <label>密码<input type="password" id="password" required autocomplete="current-password"></label>
+        <button type="submit">登录</button>
+        <p id="error" class="error"></p>
+    </form>
+</div>
+<a id="drainageCloudLoginLink" class="login-external-link" style="display:none" target="_blank" rel="noopener noreferrer">排水云</a>
+<script>
+async function setupDrainageCloudLink() {
+    const loginEl = document.getElementById('drainageCloudLoginLink');
+    try {
+        const res = await fetch('/api/public/drainage-cloud-link', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.configured || !data.url) {
+            if (loginEl) loginEl.style.display = 'none';
+            return;
+        }
+        if (loginEl) {
+            loginEl.href = data.url;
+            loginEl.style.display = '';
+        }
+    } catch (_) {}
+}
+setupDrainageCloudLink();
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const error = document.getElementById('error');
+    error.textContent = '';
+    const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value
+        })
+    });
+    if (!res.ok) {
+        const data = await res.json();
+        error.textContent = data.error || '登录失败';
+        return;
+    }
+    const user = await res.json();
+    location.href = '/home';
+});
+</script>
+</body>
+</html>

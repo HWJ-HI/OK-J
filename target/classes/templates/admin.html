@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - OK-J</title>
+    <link rel="icon" href="/logo/pigu.gif" type="image/gif">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand brand-block">
+            <img src="/logo/pigu.gif" alt="OK-J" class="brand-logo">
+            <span class="brand-name">OK-J</span>
+        </div>
+        <nav class="sidebar-nav admin-sidebar-nav">
+            <button type="button" class="nav-item admin-nav-item active" data-admin-section="users">账号管理</button>
+            <button type="button" class="nav-item admin-nav-item" data-admin-section="project-types">项目类型</button>
+            <button type="button" class="nav-item admin-nav-item" data-admin-section="materials">资料类型</button>
+            <button type="button" class="nav-item admin-nav-item" data-admin-section="tencent">腾讯文档</button>
+            <button type="button" class="nav-item admin-nav-item" data-admin-section="drainage-cloud">排水云</button>
+            <button type="button" class="nav-item admin-nav-item" data-admin-section="logs">操作记录</button>
+        </nav>
+        <a href="/home" class="sidebar-back">← 返回工作台</a>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <h1 class="page-title" id="adminPageTitle">账号管理</h1>
+            <div class="user-area">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-text">退出</button>
+            </div>
+        </header>
+
+        <main class="page-content admin-page-content">
+            <section class="panel admin-section" id="adminSection-users">
+                <div class="panel-header"><h2>账号管理</h2></div>
+                <form id="userForm" class="type-form">
+                    <input type="text" id="newUsername" placeholder="登录用户名" required>
+                    <input type="text" id="newDisplayName" placeholder="显示名称（如：齐工）" required>
+                    <input type="password" id="newPassword" placeholder="初始密码" required>
+                    <select id="newUserRole">
+                        <option value="USER">普通用户</option>
+                        <option value="ADMIN">管理员</option>
+                    </select>
+                    <button type="submit" class="btn-primary">添加账号</button>
+                </form>
+                <div id="userList" class="simple-list"></div>
+            </section>
+
+            <section class="panel admin-section hidden" id="adminSection-project-types">
+                <div class="panel-header"><h2>项目类型管理</h2></div>
+                <p class="hint">每个类型对应腾讯文档中的一个子表。系统读取该表 <strong>H 列第 5 行以下</strong> 的每个单元格作为一个项目名称。</p>
+                <form id="projectTypeForm" class="type-form">
+                    <input type="hidden" id="ptEditId">
+                    <input type="text" id="ptName" placeholder="类型名称（如：电气）" required>
+                    <input type="text" id="ptSheetId" placeholder="子表 ID（可留空，按名称自动匹配）">
+                    <input type="text" id="ptFileId" placeholder="file-id（可选，留空用全局配置）">
+                    <input type="text" id="ptColumn" placeholder="列，默认 H" value="H">
+                    <input type="number" id="ptStartRow" placeholder="起始行" value="5" min="1">
+                    <button type="submit" class="btn-primary" id="ptSubmitBtn">添加类型</button>
+                    <button type="button" class="btn-text" id="ptCancelBtn" style="display:none">取消编辑</button>
+                </form>
+                <div id="projectTypeList" class="simple-list"></div>
+            </section>
+
+            <section class="panel admin-section hidden" id="adminSection-materials">
+                <div class="panel-header"><h2>资料类型管理</h2></div>
+                <form id="materialForm" class="inline-form">
+                    <input type="text" id="materialName" placeholder="资料类型名称" required>
+                    <input type="text" id="materialDesc" placeholder="描述（可选）">
+                    <button type="submit" class="btn-primary">添加</button>
+                </form>
+                <div id="materialList" class="simple-list"></div>
+            </section>
+
+            <section class="panel admin-section hidden" id="adminSection-tencent">
+                <div class="panel-header"><h2>腾讯文档配置</h2></div>
+                <p class="hint">在此配置 MCP Token 与文档 ID，保存后立即生效（无需重启）。Token 留空表示不修改已有配置。</p>
+                <form id="tencentConfigForm" class="tencent-config-form">
+                    <label>MCP Token<input type="password" id="cfgToken" placeholder="留空则不修改" autocomplete="off"></label>
+                    <label>文档 file-id<input type="text" id="cfgFileId" placeholder="URL 中 D 开头那段"></label>
+                    <p id="cfgTokenHint" class="hint"></p>
+                    <button type="submit" class="btn-primary">保存配置</button>
+                </form>
+            </section>
+
+            <section class="panel admin-section hidden" id="adminSection-drainage-cloud">
+                <div class="panel-header"><h2>排水云链接</h2></div>
+                <p class="hint">设置后，登录页底部与侧边栏「账号管理」下方会显示「排水云」按钮，点击在新标签页打开该链接。</p>
+                <form id="drainageCloudForm" class="tencent-config-form">
+                    <label>跳转链接<input type="url" id="drainageCloudUrl" placeholder="https://example.com"></label>
+                    <div class="form-actions-inline">
+                        <button type="submit" class="btn-primary">保存</button>
+                        <button type="button" class="btn-text" id="drainageCloudClearBtn">清除链接</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel admin-section hidden" id="adminSection-logs">
+                <div class="panel-header"><h2>操作记录</h2></div>
+                <div id="operationLogList" class="log-list"></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script>initAdminPage();</script>
+</body>
+</html>

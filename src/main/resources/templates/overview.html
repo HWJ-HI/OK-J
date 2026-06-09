@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>进度全览 - OK-J</title>
+    <link rel="icon" href="/logo/pigu.gif" type="image/gif">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand brand-block">
+            <img src="/logo/pigu.gif" alt="OK-J" class="brand-logo">
+            <span class="brand-name">OK-J</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/home" class="nav-item">首页</a>
+            <a href="/overview" class="nav-item active">进度全览</a>
+            <a href="/account" class="nav-item">账号管理</a>
+            <a href="#" id="drainageCloudNav" class="nav-item nav-external" style="display:none" target="_blank" rel="noopener noreferrer">排水云</a>
+            <a href="/admin" class="nav-item nav-admin" id="adminNav" style="display:none">管理后台</a>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <h1 class="page-title">进度全览</h1>
+            <div class="user-area">
+                <button id="myWorkBtn" class="btn-secondary btn-sm" title="查看我派发的工作及完成情况">我的工作</button>
+                <button id="importProjectsBtn" class="btn-secondary btn-sm" title="从在线文档同步当前类型的新项目">导入新项目</button>
+                <button id="assignBtn" class="btn-primary">+ 新增工作内容</button>
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-text">退出</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="overview-type-bar">
+                <div id="overviewTypeTabs" class="type-tabs"></div>
+            </div>
+            <section class="panel overview-panel">
+                <div id="overviewTree"></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<dialog id="assignDialog">
+    <form method="dialog" id="assignForm">
+        <h3>新增工作内容</h3>
+        <label>项目类型<select id="assignTypeSelect" required></select></label>
+        <label>搜索项目
+            <div class="project-search-wrap">
+                <input type="text" id="projectSearchInput" placeholder="输入项目名称关键词检索..." autocomplete="off">
+                <input type="hidden" id="selectedProjectId">
+                <div id="projectSearchResults" class="search-results"></div>
+            </div>
+            <div id="selectedProjectLabel" class="selected-project"></div>
+        </label>
+        <label>资料类型<select id="materialSelect" required></select></label>
+        <label>指派人员<select id="assigneeSelect" required></select></label>
+        <label>计划完成日期<input type="date" id="plannedDate" required></label>
+        <label>备注（可选）<input type="text" id="stagnationReason"></label>
+        <div class="dialog-actions">
+            <button type="button" class="btn-text" onclick="document.getElementById('assignDialog').close()">取消</button>
+            <button type="submit" class="btn-primary">确认派发</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="myWorkDialog" class="my-work-dialog">
+    <div class="dialog-header-row">
+        <h3>我新增的工作内容</h3>
+        <button type="button" class="btn-text" onclick="document.getElementById('myWorkDialog').close()">关闭</button>
+    </div>
+    <div id="myWorkSummary" class="my-work-summary"></div>
+    <div id="myWorkList" class="my-work-list"></div>
+</dialog>
+
+<script src="/js/app.js"></script>
+<script>initOverviewPage();</script>
+</body>
+</html>

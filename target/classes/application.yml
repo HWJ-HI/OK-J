@@ -1,0 +1,67 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: okj-project-tracker
+  datasource:
+    url: jdbc:h2:file:./data/tracker;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  thymeleaf:
+    cache: false
+
+tencent-docs:
+  # ========== 配置说明（下面每项怎么找）==========
+  #
+  # 1) token（MCP 令牌）
+  #    打开: https://docs.qq.com/open/auth/mcp.html
+  #    登录后点击「获取 MCP token」→ 复制 Token 填到下面
+  #
+  # 2) file-id（整个工作簿/文档 ID）
+  #    浏览器打开你的腾讯文档，看地址栏，例如:
+  #      https://docs.qq.com/sheet/DZmNsWnNFZ3ZPdU
+  #      https://docs.qq.com/smartsheet/DZmNsWnNFZ3ZPdU
+  #    「DZmNsWnNFZ3ZPdU」这一段就是文档 ID（encodedID），可直接填入 file-id
+  #    若 API 报错，需转成 300000000$xxxxx 格式，见官方「fileID 转换」文档
+  #
+  # 3) work-plan-sheet-id（「工作计划」子表 ID，对应图一）
+  # 4) project-sheet-id（「电气」等项目子表 ID，对应图二）
+  #    在文档底部点击对应标签页（工作计划 / 电气），地址栏会出现 tab 参数，例如:
+  #      https://docs.qq.com/sheet/DZmNsWnNFZ3ZPdUxE?tab=7oqnw2
+  #    「7oqnw2」就是该子表的 sheet-id
+  #    → 点「工作计划」标签，复制 tab= 后面的值 → work-plan-sheet-id
+  #    → 点「电气」标签，复制 tab= 后面的值     → project-sheet-id
+  #
+  # 配置文件位置: src/main/resources/application.yml（就是本文件）
+  # 也可用环境变量: TENCENT_DOCS_TOKEN / TENCENT_DOCS_FILE_ID 等
+  # ================================================
+
+  mcp-base-url: https://docs.qq.com/openapi/mcp
+  openapi-base-url: https://docs.qq.com/openapi/smartbook/v2
+  token: ${TENCENT_DOCS_TOKEN:}
+  access-token: ${TENCENT_DOCS_ACCESS_TOKEN:}
+  client-id: ${TENCENT_DOCS_CLIENT_ID:}
+  open-id: ${TENCENT_DOCS_OPEN_ID:}
+  file-id: ${TENCENT_DOCS_FILE_ID:}
+  work-plan-sheet-id: ${TENCENT_DOCS_WORK_PLAN_SHEET:}  # ← 工作计划 tab=
+  project-sheet-id: ${TENCENT_DOCS_PROJECT_SHEET:}      # ← 电气 tab=
+  sync-cron: "0 */30 * * * *"
+  overdue-warning-days: 3
+
+tracker:
+  default-admin-username: admin
+  default-admin-password: admin123
